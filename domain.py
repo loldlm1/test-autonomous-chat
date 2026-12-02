@@ -1,6 +1,7 @@
 """Synthetic domain formatter CLI."""
 
 import argparse
+import unicodedata
 from pathlib import Path
 
 import idna
@@ -12,7 +13,7 @@ def main():
                         version=Path(__file__).with_name('VERSION').read_text().strip())
     parser.add_argument('domain')
     args = parser.parse_args()
-    value = args.domain.strip().lower()
+    value = unicodedata.normalize('NFC', args.domain.strip().lower())
     if not value or value.endswith('.'):
         parser.error('expected a nonempty relative domain')
     try:

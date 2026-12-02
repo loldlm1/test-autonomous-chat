@@ -19,6 +19,10 @@ class DomainTests(unittest.TestCase):
         result = run_cli('  BÜCHER.Example  ')
         self.assertEqual((result.returncode, result.stdout), (0, 'xn--bcher-kva.example\n'))
 
+    def test_decomposed_unicode(self):
+        result = run_cli('BU\u0308CHER.Example')
+        self.assertEqual((result.returncode, result.stdout), (0, 'xn--bcher-kva.example\n'))
+
     def test_invalid_domains(self):
         for value in ('', 'bad label.example', 'example.com.', 'example.com。'):
             with self.subTest(value=value):
